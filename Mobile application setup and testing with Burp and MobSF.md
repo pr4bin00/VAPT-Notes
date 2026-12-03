@@ -75,6 +75,24 @@ docker run -it --rm \
   adb -s 127.0.0.1:6562 shell settings put global http_proxy <HOST_IP>:8080
   ```
 
+  ### C. Route Emulator Traffic via `iptables` *(Run AFTER MobSFy)*
+> **Note:** Run after MobSFy to override its default rules.
+
+1. **Clear existing NAT and global proxy:**
+   ```bash
+   adb -s 127.0.0.1:6562 shell "su -c 'iptables -t nat -F'"
+   adb -s 127.0.0.1:6562 shell settings put global http_proxy :0
+   ```
+2. **Redirect HTTP/HTTPS to Burp Suite:**
+   ```bash
+   adb -s 127.0.0.1:6562 shell "su -c 'iptables -t nat -A OUTPUT -p tcp --dport 80 -j DNAT --to-destination <HOST_IP>:8080'"
+   adb -s 127.0.0.1:6562 shell "su -c 'iptables -t nat -A OUTPUT -p tcp --dport 443 -j DNAT --to-destination <HOST_IP>:8080'"
+   ```
+3. **Verify rules:**
+   ```bash
+   adb -s 127.0.0.1:6562 shell "su -c 'iptables -t nat -L OUTPUT -n -v'"
+   ```
+
 ---
 
 ## 5. Capture, Test & Cleanup
