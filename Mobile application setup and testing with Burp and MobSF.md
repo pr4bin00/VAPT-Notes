@@ -24,7 +24,7 @@ A clean, end-to-end workflow for connecting an Android emulator (`127.0.0.1:6562
    ```
    *(If your emulator only listens on `127.0.0.1:6562` and refuses `0.0.0.0:6562`, forward it with `socat`:)*
    ```bash
-   pkill socat
+   pkill -f socat
    socat TCP-LISTEN:6562,bind=<HOST_IP>,reuseaddr,fork TCP:127.0.0.1:6562 &
    ```
 
@@ -37,7 +37,6 @@ Run MobSF with `--network="host"` and pass `0.0.0.0:6562` (or `<HOST_IP>:6562` i
 ```bash
 docker run -it --rm \
   --network="host" \
-  -v ~/.MobSF:/home/mobsf/.MobSF \
   -e MOBSF_ANALYZER_IDENTIFIER=0.0.0.0:6562 \
   opensecurity/mobile-security-framework-mobsf:latest
 ```
